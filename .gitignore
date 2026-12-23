@@ -20,3 +20,13 @@ Thumbs.db
 npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
+
+# Private OCR fixtures, reports, and inventory exports
+/private-fixtures/
+*.png
+*.jpg
+*.jpeg
+*.webp
+tooltip-*.json
+maple-ocr-benchmark-private.json
+maple-scroll-inventory.csv

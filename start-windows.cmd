@@ -6,9 +6,9 @@ if errorlevel 1 (
   pause
   exit /b 1
 )
-if not exist node_modules (
+if not exist node_modules\.bin\vite.cmd (
   echo Installing application dependencies...
-  call npm.cmd install
+  call npm.cmd ci
   if errorlevel 1 (
     echo Dependency installation failed. Please inspect the output above.
     pause

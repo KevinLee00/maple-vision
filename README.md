@@ -1,38 +1,33 @@
-# Maple Vision — Windows prototype
+# Maple Vision
 
-A browser-based MapleStory Classic scroll scanner using screen sharing, screenshot uploads, Tesseract.js OCR, and local inventory storage. It does not access game process memory, intercept game traffic, or automate inputs.
-
-**Not authorized or endorsed by Nexon.** Even passive OCR may fall under broad game-tool restrictions.
+Maple Vision is a browser-based MapleStory Classic scroll scanner for Windows. It reads user-selected screen shares or local screenshots, proposes scroll names with Tesseract.js, and stores verified inventory in the browser. No Nexon approval has been confirmed.
 
 ## Run on Windows
 
-Install Node.js LTS, then in PowerShell from the project folder run:
+Install a supported Node.js LTS release (CI uses Node 24), then double-click `start-windows.cmd` or run these commands in PowerShell.
 
-    npm.cmd install
-    npm.cmd run dev
+```powershell
+npm.cmd ci
+npm.cmd run dev
+```
 
-Open http://127.0.0.1:5173 in Chrome or Edge. Alternatively double-click start-windows.cmd after extracting the repository.
+Open [Maple Vision](http://127.0.0.1:5173) in Chrome or Edge. In the scanner, select **Open screenshot** or start browser screen sharing and manually hover over a scroll. Drag a tight crop with **Select tooltip area**, then use **Scan current frame**. Review the recognized name, enter a quantity, and save it. Saving a previously listed scroll replaces its quantity.
 
-## Usage
+Use **Inspect last OCR result** to see recognized text and the selected crop. Pause auto scan, enter the correct scroll name or mark the crop as containing no scroll, and choose **Download private fixture**. The local JSON download contains the cropped PNG and expected label. OCR frames stay inside the browser. Tesseract may download engine and language assets on first use.
 
-1. Upload a screenshot with a visible scroll tooltip, or share the game window using the browser screen-sharing API.
-2. Hover the scroll manually. Use the tooltip-area crop and scan the current frame. Check the OCR text in the troubleshooting panel.
-3. Review/correct the detected name and manually enter the stack quantity.
-4. Save/replace the quantity in the browser inventory. Data persists in localStorage.
-5. Export CSV for Google Sheets or use optional Google Apps Script sync.
+## Development and benchmark
 
-## Current limitations
+```powershell
+npm.cmd run build
+npm.cmd test
+```
 
-- OCR recognition is experimental and not calibrated against actual MapleStory Classic screenshots.
-- Quantities are entered manually; slot-to-tooltip mapping is not implemented.
-- Auto scan samples frames rather than automatically moving the mouse.
-- No equipment stats, real-time prices, or complete inventory reconciliation.
-- Some game windows may not be capturable; do not bypass protected capture/anti-cheat.
+From the scanner, open **OCR benchmark** and select a fixture manifest with any referenced images. See the [fixture format and scoring rules](fixtures/README.md), the [current baseline and limitations](docs/baseline.md), and [development instructions](AGENTS.md).
 
-## Google Sheets sync
+## Google Sheets
 
-The simplest approach is Export CSV → import the CSV into Google Sheets.
+Export CSV to import the inventory into Sheets. The versioned CSV includes an import-format column to preserve values when round-tripping into Maple Vision.
 
-For optional sync, paste google-apps-script/Code.gs into a bound Apps Script project, set Script Property SYNC_TOKEN to a long random token, deploy the script as a web app (Execute as Me; access Anyone), then put the /exec URL and token in the scanner. This is a basic, internet-exposed token-protected endpoint, not robust authentication. It replaces the Inventory tab when invoked. Always verify the rows after syncing because the browser cannot confirm the no-CORS request completed.
+For optional automatic transfer after a button click, paste [Code.gs](google-apps-script/Code.gs) into a bound Apps Script project. Set the `SYNC_TOKEN` Script Property to a private random token, deploy as a web app using **Execute as Me** and **Anyone** access, and enter the `/exec` URL and token in the scanner. Anyone who obtains the token can replace the Inventory tab. Verify the sheet after syncing because the browser cannot read the response.
 
-Never commit tokens, local inventory exports, or screenshots.
+Keep tokens, inventory exports, screenshots, private fixture manifests, and benchmark reports out of Git.

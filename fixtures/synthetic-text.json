@@ -1,0 +1,32 @@
+{
+  "version": 1,
+  "source": "synthetic",
+  "mode": "text",
+  "cases": [
+    {
+      "id": "normalized-equipment",
+      "expected": "Scroll for Gloves for ATT 60%",
+      "text": "  SCRO11 for gloves for att 60 ％\nSuccess rate: 60%"
+    },
+    {
+      "id": "special-title",
+      "expected": "Chaos Scroll 60%",
+      "text": "CHAOS SCROLL 60 %"
+    },
+    {
+      "id": "description-only",
+      "expected": null,
+      "text": "Success rate: 60%\nIncreases ATT by 2"
+    },
+    {
+      "id": "missing-prefix",
+      "expected": null,
+      "text": "Gloves for ATT 60%"
+    },
+    {
+      "id": "two-titles",
+      "expected": null,
+      "text": "Scroll for Gloves for ATT 60%\nScroll for Shoes for Jump 30%"
+    }
+  ]
+}
