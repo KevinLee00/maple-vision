@@ -1,0 +1,22 @@
+# Dependencies and generated assets
+node_modules/
+dist/
+*.tsbuildinfo
+coverage/
+
+# Local configuration and secrets
+.env
+.env.*
+!.env.example
+*.local
+
+# OS / editor artifacts
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# npm debug logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
